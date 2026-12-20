@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GTA 3D Open World</title>
+  <link rel="stylesheet" href="style.css">
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="hud">
+    <h2>GTA 3D</h2>
+    <p>HEALTH: <span id="health">100</span></p>
+    <p>MONEY: $<span id="money">500</span></p>
+    <p>WANTED: <span id="wanted">☆☆☆☆☆</span></p>
+    <p id="vehicle">ON FOOT</p>
+  </div>
+
+  <div id="help">
+    WASD: Move<br>
+    SHIFT: Sprint<br>
+    E: Enter / Exit car<br>
+    Mouse: Look around<br>
+    ESC: Release mouse
+  </div>
+
+  <div id="loading">LOADING CITY...</div>
+  <script type="module" src="game.js"></script>
+</body>
+</html>

@@ -1,38 +1,74 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GTA 3D Open World</title>
-  <link rel="stylesheet" href="style.css">
-
-  <script type="importmap">
-  {
-    "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
-      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
-    }
-  }
-  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>GTA 3D Upgrade — Los Santos</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
 <body>
-  <div id="hud">
-    <h2>GTA 3D</h2>
-    <p>HEALTH: <span id="health">100</span></p>
-    <p>MONEY: $<span id="money">500</span></p>
-    <p>WANTED: <span id="wanted">☆☆☆☆☆</span></p>
-    <p id="vehicle">ON FOOT</p>
+  <div id="game-container"></div>
+
+  <!-- Top HUD -->
+  <header id="hud-top">
+    <div class="hud-left">
+      <div class="badge title-badge">
+        <span class="dot"></span>
+        <span>GTA 3D</span>
+      </div>
+      <div class="badge" id="cash-badge">$0</div>
+      <div class="badge" id="pad-badge">No Pad</div>
+    </div>
+    <div class="hud-right">
+      <button class="btn" id="time-btn">Day</button>
+      <button class="btn" id="touch-btn">Touch</button>
+      <button class="btn" id="help-btn">?</button>
+    </div>
+  </header>
+
+  <!-- Active Quest Banner -->
+  <div id="quest-banner">
+    <div class="quest-label">QUEST</div>
+    <div id="quest-text">Drive to the glowing blue marker!</div>
+    <div id="quest-dist">-- m</div>
   </div>
 
-  <div id="help">
-    WASD: Move<br>
-    SHIFT: Sprint<br>
-    E: Enter / Exit car<br>
-    Mouse: Look around<br>
-    ESC: Release mouse
+  <!-- Speedometer (visible when driving) -->
+  <div id="speedo" class="hidden">
+    <span id="speed-val">0</span>
+    <span class="speed-unit">MPH</span>
   </div>
 
-  <div id="loading">LOADING CITY...</div>
-  <script type="module" src="game.js"></script>
+  <!-- Minimap -->
+  <canvas id="minimap" width="120" height="120"></canvas>
+
+  <!-- On-Screen Mobile Controls -->
+  <div id="touch-controls">
+    <div id="joystick-zone">
+      <div id="joystick-base">
+        <div id="joystick-knob"></div>
+      </div>
+    </div>
+    <div id="action-buttons">
+      <button class="act-btn car" id="btn-car">CAR</button>
+      <button class="act-btn gas" id="btn-gas">GAS</button>
+      <button class="act-btn brk" id="btn-brk">BRK</button>
+      <button class="act-btn jmp" id="btn-jmp">JMP</button>
+    </div>
+  </div>
+
+  <!-- Controls Modal -->
+  <div id="help-modal" class="hidden">
+    <div class="modal-box">
+      <h2>Controls</h2>
+      <p><b>Keyboard:</b> WASD / Arrows to move & drive • Space to Jump/Drift • F / Enter to Enter/Exit Car</p>
+      <p><b>Bluetooth Gamepad:</b> Left Stick to steer/walk • R2/RT Gas • L2/LT Brake • Y/Triangle Car • A/Cross Jump</p>
+      <p><b>iPhone Touch:</b> Use the left joystick and right buttons (toggle with the Touch button).</p>
+      <button class="btn" id="close-help">Close</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
 </body>
 </html>
